@@ -1,0 +1,55 @@
+/* ─── TOKENS ─── */
+:root {
+  --bg:         #0c0c14;
+  --bg-surface: #13131f;
+  --bg-card:    #181828;
+  --bg-raised:  #1f1f33;
+  --bg-hover:   #26263d;
+  --border:     rgba(255,255,255,0.07);
+  --border-active: rgba(139,92,246,0.5);
+
+  --accent:   #8b5cf6;
+  --accent-2: #06b6d4;
+  --accent-3: #f472b6;
+  --glow:     rgba(139,92,246,0.2);
+
+  --text:      #f1f0ff;
+  --text-muted:#9090b8;
+  --text-dim:  #505070;
+
+  --header-h:  64px;
+  --filter-h:  56px;
+  --preview-h: 52px;
+
+  --r-sm: 8px;
+  --r-md: 14px;
+  --r-lg: 22px;
+  --r-xl: 28px;
+
+  --shadow-card: 0 4px 24px rgba(0,0,0,0.45);
+  --shadow-modal: 0 20px 80px rgba(0,0,0,0.7);
+  --transition: 0.18s cubic-bezier(.4,0,.2,1);
+
+  --card-heading-size-sm: 26px;
+  --card-heading-size-md: 34px;
+  --card-heading-size-lg: 44px;
+  --card-heading-size-xl: 58px;
+  --card-body-size-sm:    13px;
+  --card-body-size-md:    15px;
+  --card-body-size-lg:    18px;
+  --card-body-size-xl:    22px;
+}
+
+[data-theme="light"] {
+  --bg:         #f6f6fb;
+  --bg-surface: #ffffff;
+  --bg-card:    #ffffff;
+  --bg-raised:  #f0f0f8;
+  --bg-hover:   #e8e8f4;
+  --border:     rgba(0,0,0,0.08);
+  --border-active: rgba(139,92,246,0.4);
+  --text:      #1a1a30;
+  --text-muted:#5555a0;
+  --text-dim:  #9090c0;
+  --shadow-card: 0 2px 16px rgba(0,0,0,0.08);
+}

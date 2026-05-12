@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FontPair – Google Font Pairing Explorer</title>
+  <meta name="description" content="Explore 1,000+ Google Font pairings across 350+ typefaces. Filter by mood and style, preview live, and copy ready-to-use CSS." />
+  <meta name="theme-color" content="#8b5cf6" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <!-- Base UI fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <!-- Modular Stylesheets (load order matters: tokens → reset → everything else) -->
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/reset.css" />
+  <link rel="stylesheet" href="css/header.css" />
+  <link rel="stylesheet" href="css/filters.css" />
+  <link rel="stylesheet" href="css/cards.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/modals.css" />
+  <link rel="stylesheet" href="css/features.css" />
+  <link rel="stylesheet" href="css/new-features.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+
+  <!-- ══════════════ HEADER ══════════════ -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="logo">
+        <div class="logo-icon">
+          <span class="logo-f">F</span><span class="logo-p">P</span>
+        </div>
+        <div class="logo-text">
+          <span class="logo-name">FontPair</span>
+          <span class="logo-sub">Google Font Explorer</span>
+        </div>
+      </div>
+
+      <div class="header-search">
+        <svg class="search-icon" viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="8" stroke="currentColor" stroke-width="2"/><path d="M21 21l-4.35-4.35" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <input type="text" id="searchInput" placeholder="Search fonts… e.g. Playfair, Roboto" autocomplete="off" />
+        <kbd class="search-kbd">Ctrl K</kbd>
+      </div>
+
+      <div class="header-actions">
+        <div class="pair-count-badge" id="pairCount">
+          <span id="visibleCount">…</span> pairs
+        </div>
+
+        <div class="view-controls">
+          <button class="btn-icon active" id="btnGridView" title="Grid View">
+            <svg viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="7" height="7" rx="1" stroke="currentColor" stroke-width="2"/><rect x="14" y="3" width="7" height="7" rx="1" stroke="currentColor" stroke-width="2"/><rect x="14" y="14" width="7" height="7" rx="1" stroke="currentColor" stroke-width="2"/><rect x="3" y="14" width="7" height="7" rx="1" stroke="currentColor" stroke-width="2"/></svg>
+          </button>
+          <button class="btn-icon" id="btnListView" title="List View">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>
+          </button>
+        </div>
+
+        <button class="btn-icon" id="btnRandom" title="Surprise Me (Random Pair)">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+
+        <button class="btn-icon" id="btnFavourites" title="Show favourites">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+          <span id="favCount" class="fav-badge hidden">0</span>
+        </button>
+
+        <button class="btn-icon" id="btnFontDetect" title="Find font from image">
+          <svg viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="18" height="18" rx="2" stroke="currentColor" stroke-width="2"/><circle cx="8.5" cy="8.5" r="1.5" fill="currentColor"/><path d="M21 15l-5-5L5 21" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+
+        <button class="btn-icon" id="btnTheme" title="Toggle theme">
+          <svg id="iconDark" viewBox="0 0 24 24" fill="none"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+          <svg id="iconLight" viewBox="0 0 24 24" fill="none" class="hidden"><circle cx="12" cy="12" r="5" stroke="currentColor" stroke-width="2"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ══════════════ TRENDING SECTION ══════════════ -->
+  <section class="trending-section" id="trendingSection">
+    <div class="trending-inner">
+      <div class="trending-header">
+        <h2 class="trending-title">🔥 Trending Pairings</h2>
+        <div class="trending-nav">
+          <button id="trendPrev" class="trend-btn">←</button>
+          <button id="trendNext" class="trend-btn">→</button>
+        </div>
+      </div>
+      <div class="trending-track" id="trendingTrack">
+        <!-- Trending cards injected by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════ FILTER BAR ══════════════ -->
+  <div class="filter-bar" id="filterBar">
+    <div class="filter-inner">
+
+      <div class="filter-group">
+        <span class="filter-label">Mood</span>
+        <div class="filter-chips" id="moodFilters">
+          <button class="chip active" data-filter="mood" data-value="all">All</button>
+          <button class="chip" data-filter="mood" data-value="elegant">✨ Elegant</button>
+          <button class="chip" data-filter="mood" data-value="modern">⚡ Modern</button>
+          <button class="chip" data-filter="mood" data-value="playful">🎨 Playful</button>
+          <button class="chip" data-filter="mood" data-value="bold">💪 Bold</button>
+          <button class="chip" data-filter="mood" data-value="minimal">◻ Minimal</button>
+          <button class="chip" data-filter="mood" data-value="editorial">📰 Editorial</button>
+          <button class="chip" data-filter="mood" data-value="tech">💻 Tech</button>
+          <button class="chip" data-filter="mood" data-value="warm">🍂 Warm</button>
+        </div>
+      </div>
+
+      <div class="filter-divider"></div>
+
+      <div class="filter-group">
+        <span class="filter-label">Style</span>
+        <div class="filter-chips" id="styleFilters">
+          <button class="chip active" data-filter="style" data-value="all">All</button>
+          <button class="chip" data-filter="style" data-value="serif-sans">Serif + Sans</button>
+          <button class="chip" data-filter="style" data-value="sans-sans">Sans + Sans</button>
+          <button class="chip" data-filter="style" data-value="serif-serif">Serif + Serif</button>
+          <button class="chip" data-filter="style" data-value="display-sans">Display + Sans</button>
+          <button class="chip" data-filter="style" data-value="mono">Mono</button>
+        </div>
+      </div>
+
+      <div class="filter-divider"></div>
+
+      <div class="filter-group filter-group-right">
+        <span class="filter-label">Sort</span>
+        <select id="sortSelect" class="sort-select">
+          <option value="featured">Featured</option>
+          <option value="popular">Most Popular</option>
+          <option value="az">A–Z</option>
+          <option value="newest">Newest</option>
+        </select>
+        <button class="btn-clear" id="btnClear">Clear filters</button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ══════════════ PREVIEW TEXT BAR ══════════════ -->
+  <div class="preview-bar">
+    <div class="preview-bar-inner">
+      <span class="preview-label">Preview text:</span>
+      <input type="text" id="previewText" value="The quick brown fox jumps over the lazy dog" maxlength="80" />
+      <div class="size-controls">
+        <span class="preview-label">Size:</span>
+        <button class="size-btn" data-size="sm">Sm</button>
+        <button class="size-btn active" data-size="md">Md</button>
+        <button class="size-btn" data-size="lg">Lg</button>
+        <button class="size-btn" data-size="xl">XL</button>
+      </div>
+      <label class="toggle-label">
+        <input type="checkbox" id="toggleLayoutCheck" />
+        <span class="toggle-track"><span class="toggle-thumb"></span></span>
+        Show layout
+      </label>
+    </div>
+  </div>
+
+  <!-- ══════════════ RECENTLY VIEWED ══════════════ -->
+  <div class="recently-viewed hidden" id="recentlyViewed">
+    <div class="rv-header">
+      <span class="rv-label">🕐 Recently Viewed</span>
+      <button class="rv-clear" id="rvClear">Clear</button>
+    </div>
+    <div class="rv-list" id="rvList"></div>
+  </div>
+
+  <!-- ══════════════ MAIN GRID ══════════════ -->
+  <main class="main-content">
+    <div class="pairs-grid" id="pairsGrid"></div>
+    <div class="empty-state hidden" id="emptyState">
+      <p>Try adjusting your filters or search term.</p>
+      <button class="btn-primary" id="btnReset">Reset all filters</button>
+    </div>
+  </main>
+
+  <!-- ══════════════ FONT DETECT MODAL ══════════════ -->
+  <div class="modal-overlay hidden" id="fontDetectOverlay">
+    <div class="modal detect-modal" id="fontDetectModal">
+      <button class="modal-close" id="fontDetectClose">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M18 6L6 18M6 6l12 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+
+      <div class="detect-header">
+        <div class="detect-title-group">
+          <svg viewBox="0 0 24 24" fill="none" width="28" height="28"><rect x="3" y="3" width="18" height="18" rx="2" stroke="currentColor" stroke-width="2"/><circle cx="8.5" cy="8.5" r="1.5" fill="currentColor"/><path d="M21 15l-5-5L5 21" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <div>
+            <h2 class="detect-title">Find Font from Image</h2>
+            <p class="detect-subtitle">Upload a screenshot or photo containing text</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Upload Zone -->
+      <div class="detect-upload-zone" id="detectUploadZone">
+        <input type="file" accept="image/*" id="detectFileInput" />
+        <div class="detect-upload-inner">
+          <svg viewBox="0 0 48 48" fill="none" width="48" height="48"><rect x="4" y="4" width="40" height="40" rx="6" stroke="currentColor" stroke-width="2.5" stroke-dasharray="6 4"/><path d="M24 16v16M16 24l8-8 8 8" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <p class="detect-upload-label">Drag &amp; drop image here</p>
+          <p class="detect-upload-sub">or click to browse · PNG, JPG, WebP</p>
+        </div>
+        <div class="detect-preview" id="detectPreview"></div>
+      </div>
+
+      <!-- Questions -->
+      <div class="detect-questions hidden" id="detectQuestions">
+        <div class="detect-q-group">
+          <div class="detect-q-label">Font Type</div>
+          <div class="detect-q-chips">
+            <button class="detect-chip" data-detect="category" data-value="serif">Serif</button>
+            <button class="detect-chip" data-detect="category" data-value="sans">Sans-serif</button>
+            <button class="detect-chip" data-detect="category" data-value="display">Display</button>
+            <button class="detect-chip" data-detect="category" data-value="script">Script</button>
+            <button class="detect-chip" data-detect="category" data-value="mono">Monospace</button>
+          </div>
+        </div>
+        <div class="detect-q-group">
+          <div class="detect-q-label">Weight</div>
+          <div class="detect-q-chips">
+            <button class="detect-chip" data-detect="weight" data-value="light">Light</button>
+            <button class="detect-chip" data-detect="weight" data-value="regular">Regular</button>
+            <button class="detect-chip" data-detect="weight" data-value="bold">Bold</button>
+          </div>
+        </div>
+        <div class="detect-q-group">
+          <div class="detect-q-label">Character</div>
+          <div class="detect-q-chips">
+            <button class="detect-chip" data-detect="style" data-value="geometric">Geometric</button>
+            <button class="detect-chip" data-detect="style" data-value="humanist">Humanist</button>
+            <button class="detect-chip" data-detect="style" data-value="decorative">Decorative</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Results -->
+      <div class="detect-results hidden" id="detectResults"></div>
+    </div>
+  </div>
+
+  <!-- ══════════════ DETAIL MODAL ══════════════ -->
+  <div class="modal-overlay hidden" id="modalOverlay">
+    <div class="modal" id="detailModal">
+      <button class="modal-close" id="modalClose">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M18 6L6 18M6 6l12 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+
+      <!-- Modal Tabs -->
+      <div class="modal-tabs">
+        <button class="modal-tab active" data-tab="preview">Preview</button>
+        <button class="modal-tab" data-tab="layouts">Layouts</button>
+        <button class="modal-tab" data-tab="typescale">Type Scale</button>
+        <button class="modal-tab" data-tab="a11y">Accessibility</button>
+        <button class="modal-tab" data-tab="export">Export</button>
+      </div>
+
+      <div class="modal-tab-content active" id="tabPreview">
+        <div class="modal-header">
+          <div class="modal-pair-names">
+            <span class="modal-heading-font" id="modalHeadingName">—</span>
+            <span class="modal-plus">+</span>
+            <span class="modal-body-font" id="modalBodyName">—</span>
+          </div>
+          <div class="modal-tags" id="modalTags"></div>
+        </div>
+
+        <div class="modal-preview" id="modalPreview">
+          <div class="modal-preview-article" id="modalArticle">
+            <h1 class="mp-h1" id="mpH1">Exploring the World</h1>
+            <h2 class="mp-h2" id="mpH2">A Journey Through Typography</h2>
+            <p class="mp-body" id="mpBody">Typography is the art and technique of arranging type to make written language legible, readable and appealing when displayed. Good font pairings create visual hierarchy and guide the reader's eye through content effortlessly.</p>
+            <p class="mp-body">The combination of a strong heading font with a readable body font creates contrast and harmony — the twin pillars of great typographic design.</p>
+          </div>
+        </div>
+
+        <div class="modal-controls">
+          <div class="modal-ctrl-grid">
+            <div class="modal-size-row">
+              <label class="ctrl-label">Heading size</label>
+              <input type="range" id="modalHSize" min="20" max="120" value="52" class="modal-slider" />
+              <span class="ctrl-val" id="modalHSizeVal">52px</span>
+            </div>
+            <div class="modal-size-row">
+              <label class="ctrl-label">Body size</label>
+              <input type="range" id="modalBSize" min="10" max="40" value="16" class="modal-slider" />
+              <span class="ctrl-val" id="modalBSizeVal">16px</span>
+            </div>
+            <div class="modal-size-row">
+              <label class="ctrl-label">Line height</label>
+              <input type="range" id="modalLH" min="1" max="2.5" step="0.05" value="1.65" class="modal-slider" />
+              <span class="ctrl-val" id="modalLHVal">1.65</span>
+            </div>
+            <div class="modal-size-row">
+              <label class="ctrl-label">Letter space</label>
+              <input type="range" id="modalLS" min="-2" max="10" step="0.5" value="0" class="modal-slider" />
+              <span class="ctrl-val" id="modalLSVal">0px</span>
+            </div>
+          </div>
+
+          <div class="modal-variable-controls" id="varControlsContainer"></div>
+
+          <div class="modal-bg-picker">
+            <label class="ctrl-label">Preview Background</label>
+              <div class="bg-swatches">
+                <button class="bg-swatch active" data-color="transparent" style="background: var(--bg-card)"></button>
+                <button class="bg-swatch" data-color="#ffffff" style="background: #ffffff"></button>
+                <button class="bg-swatch" data-color="#f8f9fa" style="background: #f8f9fa"></button>
+                <button class="bg-swatch" data-color="#000000" style="background: #000000"></button>
+                <button class="bg-swatch" data-color="#1a365d" style="background: #1a365d"></button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="modal-similar-section">
+          <h3 class="similar-title">Similar Pairings</h3>
+          <div class="similar-grid" id="similarGrid"></div>
+        </div>
+      </div>
+
+      <div class="modal-tab-content" id="tabLayouts">
+        <div id="layoutSelectorContainer"></div>
+        <div class="modal-preview" id="modalPreview"></div>
+      </div>
+
+      <div class="modal-tab-content" id="tabTypescale">
+        <h3 class="tab-title">Typographic Scale Generator</h3>
+        <p class="tab-sub">Generate consistent font sizes based on mathematical ratios.</p>
+        <div id="typeScaleContainer"></div>
+      </div>
+
+      <div class="modal-tab-content" id="tabA11y">
+        <h3 class="tab-title">Accessibility Check</h3>
+        <p class="tab-sub">WCAG 2.1 compliance for color contrast and readability.</p>
+        <div id="a11yContainer"></div>
+      </div>
+
+      <div class="modal-tab-content" id="tabExport">
+        <h3 class="tab-title">Export Styles</h3>
+        <div class="export-grid">
+          <div class="export-card" id="exportCSS">
+            <div class="export-card-icon">CSS</div>
+            <div class="export-card-info">
+              <h4>Standard CSS</h4>
+              <p>Variables and @import</p>
+            </div>
+            <button class="export-card-btn" onclick="ExportModule.downloadCSS(FONT_PAIRS.find(p => p.id === state.currentPairId), document.getElementById('modalHSize').value, document.getElementById('modalBSize').value)">Download</button>
+          </div>
+          <div class="export-card" id="exportSCSS">
+            <div class="export-card-icon">SCSS</div>
+            <div class="export-card-info">
+              <h4>Sass / SCSS</h4>
+              <p>Variables and Mixins</p>
+            </div>
+            <button class="export-card-btn" onclick="ExportModule.downloadSCSS(FONT_PAIRS.find(p => p.id === state.currentPairId))">Download</button>
+          </div>
+          <div class="export-card" id="exportTailwind">
+            <div class="export-card-icon">TW</div>
+            <div class="export-card-info">
+              <h4>Tailwind Config</h4>
+              <p>Theme extension snippet</p>
+            </div>
+            <button class="export-card-btn" onclick="ExportModule.downloadTailwind(FONT_PAIRS.find(p => p.id === state.currentPairId))">Copy Snippet</button>
+          </div>
+          <div class="export-card" id="exportImage">
+            <div class="export-card-icon">PNG</div>
+            <div class="export-card-info">
+              <h4>Image Export</h4>
+              <p>Download as high-res PNG</p>
+            </div>
+            <button class="export-card-btn" onclick="ExportModule.exportPNG('modalPreview', 'fontpair-' + state.currentPairId)">Export PNG</button>
+          </div>
+        </div>
+
+        <div class="modal-share-row">
+          <button class="btn-share" id="btnShareURL">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M10 13a5 5 0 007.54.54l3-3a5 5 0 00-7.07-7.07l-1.72 1.71" stroke="currentColor" stroke-width="2"/><path d="M14 11a5 5 0 00-7.54-.54l-3 3a5 5 0 007.07 7.07l1.71-1.71" stroke="currentColor" stroke-width="2"/></svg>
+            Copy Shareable Link
+          </button>
+          <button class="btn-share tw" id="btnShareTwitter">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.84 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z"/></svg>
+            Share on X
+          </button>
+        </div>
+      </div>
+
+
+
+      <div class="modal-footer">
+        <div class="modal-votes">
+          <button class="vote-btn" id="btnUpvote" title="Upvote this pair">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M12 19V5M5 12l7-7 7 7" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>
+            <span id="upvoteCount">0</span>
+          </button>
+        </div>
+          </button>
+        </div>
+
+        <div class="modal-custom-font">
+          <div class="font-drop-zone" id="fontDropZone">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+            <span>Drop Local Font File (.ttf / .otf)</span>
+            <input type="file" accept=".ttf,.otf" hidden />
+          </div>
+        </div>
+
+        <button class="btn-fav-modal" id="btnFavModal">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+          Save to Favourites
+        </button>
+        <a class="btn-gfonts" id="btnGFonts" href="#" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>
+          Open in Google Fonts
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
+
+  <!-- Libraries -->
+  <script src="https://html2canvas.hertzen.com/dist/html2canvas.min.js"></script>
+
+  <!-- Modules -->
+  <script src="js/fonts-db.js"></script>
+  <script src="js/pairing-engine.js"></script>
+  <script src="js/state.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/export.js"></script>
+  <script src="js/type-scale.js"></script>
+  <script src="js/a11y-checker.js"></script>
+  <script src="js/layout-explorer.js"></script>
+  <script src="js/variable-fonts.js"></script>
+  <script src="js/custom-fonts.js"></script>
+  <script src="js/similar.js"></script>
+  <script src="js/recently-viewed.js"></script>
+  <script src="js/font-detect.js"></script>
+  <script src="js/persistence.js"></script>
+  <script src="js/filters.js"></script>
+  <script src="js/renderer.js"></script>
+  <script src="js/events.js"></script>
+  <script src="app.js"></script>
+  <!-- Service Worker -->
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js')
+          .then(reg => console.log('SW Registered'))
+          .catch(err => console.log('SW Error', err));
+      });
+    }
+  </script>
+</body>
+</html>
